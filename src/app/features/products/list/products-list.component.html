@@ -1,0 +1,129 @@
+<section class="products-page">
+  <header class="products-header">
+    <div>
+      <p class="eyebrow">Panel de Inventario</p>
+      <h2>Gestion de productos</h2>
+      <p class="subtitle">Crea productos nuevos o consulta rapidamente los elementos guardados.</p>
+    </div>
+    <button class="btn btn-ghost" type="button" (click)="logout()">Cerrar sesion</button>
+  </header>
+
+  <nav class="view-switcher" aria-label="Cambiar vista">
+    <button
+      class="switch-btn"
+      type="button"
+      [class.active]="currentView === 'create'"
+      (click)="setView('create')"
+    >
+      Crear producto
+    </button>
+    <button
+      class="switch-btn"
+      type="button"
+      [class.active]="currentView === 'saved'"
+      (click)="setView('saved')"
+    >
+      Ver guardados
+    </button>
+  </nav>
+
+  <p *ngIf="error" class="message error">{{ error }}</p>
+  <p *ngIf="success" class="message success">{{ success }}</p>
+
+  <article class="panel" *ngIf="currentView === 'create'">
+    <h3>Nuevo producto</h3>
+    <form class="product-form" [formGroup]="form" (ngSubmit)="createProduct()">
+      <label for="nombre">Nombre del producto</label>
+      <input id="nombre" type="text" formControlName="nombre" placeholder="Ej: Zapato deportivo" />
+
+      <label for="descripcion">Descripcion</label>
+      <input id="descripcion" type="text" formControlName="descripcion" placeholder="Detalle corto del producto" />
+
+      <label for="subcategoria">Subcategoria</label>
+      <input id="subcategoria" type="text" formControlName="subcategoria" placeholder="Ej: Hombre, Mujer, Ninos" />
+
+      <label for="precio">Precio</label>
+      <input id="precio" type="number" formControlName="precio" placeholder="Ej: 100" />
+
+      <label for="precioxcantidad">Precio por cantidad</label>
+      <input id="precioxcantidad" type="number" formControlName="precioxcantidad" placeholder="Ej: 5" />
+
+      <label for="estado">Estado</label>
+      <input id="estado" type="text" formControlName="estado" placeholder="activo o inactivo" />
+
+      <button class="btn btn-primary" type="submit">Guardar producto</button>
+    </form>
+  </article>
+
+  <article class="panel" *ngIf="currentView === 'saved'">
+    <div class="table-header">
+      <h3>Productos guardados</h3>
+      <button class="btn btn-ghost" type="button" (click)="refreshProducts()">Actualizar</button>
+    </div>
+
+    <p *ngIf="!error && products.length === 0" class="empty-state">
+      No hay productos registrados.
+    </p>
+
+    <div class="table-wrap" *ngIf="products.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Subcategoria</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of products">
+            <td>{{ getProductName(p) }}</td>
+            <td>{{ getProductDescription(p) }}</td>
+            <td>{{ getProductCategory(p) }}</td>
+            <td>${{ getProductPrice(p) }}</td>
+            <td>
+              <span class="state-pill" [class.inactive]="getProductState(p) !== 'activo'">
+                {{ getProductState(p) }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-small btn-ghost" type="button" (click)="startEdit(p)">Editar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="edit-panel" *ngIf="editingProductId">
+      <h4>Editar producto</h4>
+      <form class="product-form" [formGroup]="editForm" (ngSubmit)="saveEdit()">
+        <label for="edit-nombre">Nombre del producto</label>
+        <input id="edit-nombre" type="text" formControlName="nombre" />
+
+        <label for="edit-descripcion">Descripcion</label>
+        <input id="edit-descripcion" type="text" formControlName="descripcion" />
+
+        <label for="edit-subcategoria">Subcategoria</label>
+        <input id="edit-subcategoria" type="text" formControlName="subcategoria" />
+
+        <label for="edit-precio">Precio</label>
+        <input id="edit-precio" type="number" formControlName="precio" />
+
+        <label for="edit-precioxcantidad">Precio por cantidad</label>
+        <input id="edit-precioxcantidad" type="number" formControlName="precioxcantidad" />
+
+        <label for="edit-estado">Estado</label>
+        <input id="edit-estado" type="text" formControlName="estado" />
+
+        <div class="edit-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="savingEdit">
+            {{ savingEdit ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+          <button class="btn btn-ghost" type="button" (click)="cancelEdit()">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </article>
+</section>

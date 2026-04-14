@@ -1,0 +1,136 @@
+### Health
+GET http://localhost:3000/
+
+### Auth admin
+POST http://localhost:3000/auth
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "password": "admin123"
+}
+
+### Auth inactivo
+POST http://localhost:3000/auth
+Content-Type: application/json
+
+{
+  "usuario": "inactivo",
+  "password": "noactivo1"
+}
+
+### Crear producto (reemplazar {{token}})
+POST http://localhost:3000/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Coca-Cola 600ml",
+  "descripcion": "Bebida gaseosa sabor cola",
+  "subcategoria": "bebidas",
+  "precio": 2500,
+  "precioxcantidad": 10000,
+  "estado": "activo"
+}
+
+### Crear producto con foto (multipart)
+POST http://localhost:3000/productos
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Boundary123
+
+--Boundary123
+Content-Disposition: form-data; name="nombre"
+
+Laptop Gamer
+--Boundary123
+Content-Disposition: form-data; name="descripcion"
+
+Laptop RTX 4060
+--Boundary123
+Content-Disposition: form-data; name="subcategoria"
+
+tecnologia
+--Boundary123
+Content-Disposition: form-data; name="precio"
+
+4500
+--Boundary123
+Content-Disposition: form-data; name="precioxcantidad"
+
+4300
+--Boundary123
+Content-Disposition: form-data; name="estado"
+
+activo
+--Boundary123
+Content-Disposition: form-data; name="foto"; filename="producto.jpg"
+Content-Type: image/jpeg
+
+< ./producto.jpg
+--Boundary123--
+
+### Listar productos
+GET http://localhost:3000/productos
+Authorization: Bearer {{token}}
+
+### Listar con filtros y paginacion
+GET http://localhost:3000/productos?subcategoria=bebidas&estado=activo&nombre=coca&page=1&limit=5
+Authorization: Bearer {{token}}
+
+### Obtener por id
+GET http://localhost:3000/productos/1
+Authorization: Bearer {{token}}
+
+### Actualizar por id
+PUT http://localhost:3000/productos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Coca-Cola 1.5L",
+  "descripcion": "Bebida gaseosa sabor cola tamano familiar",
+  "subcategoria": "bebidas",
+  "precio": 4500,
+  "precioxcantidad": 16000,
+  "estado": "activo"
+}
+
+### Actualizar producto con foto (multipart)
+PUT http://localhost:3000/productos/1
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Boundary321
+
+--Boundary321
+Content-Disposition: form-data; name="nombre"
+
+Laptop Gamer Pro
+--Boundary321
+Content-Disposition: form-data; name="descripcion"
+
+Laptop con SSD 2TB
+--Boundary321
+Content-Disposition: form-data; name="subcategoria"
+
+tecnologia
+--Boundary321
+Content-Disposition: form-data; name="precio"
+
+5200
+--Boundary321
+Content-Disposition: form-data; name="precioxcantidad"
+
+5000
+--Boundary321
+Content-Disposition: form-data; name="estado"
+
+activo
+--Boundary321
+Content-Disposition: form-data; name="foto"; filename="nueva-foto.jpg"
+Content-Type: image/jpeg
+
+< ./nueva-foto.jpg
+--Boundary321--
+
+### Eliminar por id
+DELETE http://localhost:3000/productos/1
+Authorization: Bearer {{token}}

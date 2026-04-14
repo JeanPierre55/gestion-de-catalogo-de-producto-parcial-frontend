@@ -1,0 +1,13 @@
+<h2>Iniciar sesion</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Usuario o email</label>
+  <input type="text" formControlName="usuario" />
+
+  <label>Password</label>
+  <input type="password" formControlName="password" />
+
+  <button type="submit">Entrar</button>
+</form>
+
+<p *ngIf="error">{{ error }}</p>
